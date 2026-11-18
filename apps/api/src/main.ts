@@ -6,6 +6,7 @@ import { Logger, StandardSchemaValidationPipe, ValidationPipe } from '@nestjs/co
 import helmet from 'helmet';
 import compression from "compression"
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
+import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -40,7 +41,7 @@ async function bootstrap() {
 
   app.useGlobalFilters(new HttpExceptionFilter())
 
-  app.useGlobalInterceptors()
+  app.useGlobalInterceptors(new ResponseInterceptor())
 
   app.enableShutdownHooks()
 
