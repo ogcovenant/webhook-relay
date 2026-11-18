@@ -2,8 +2,10 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { AppConfigService } from './config/config.service.js';
 import { PinoLogger } from 'nestjs-pino';
-import { Logger } from '@nestjs/common';
+import { Logger, StandardSchemaValidationPipe, ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
+import compression from "compression"
+import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -17,6 +19,30 @@ async function bootstrap() {
   app.enableCors({
     origin: appConfig.app.allowedOrigins?.split(',').map(o => o.trim())
   })
+  app.enableCsrfProtection({
+    trustedOrigins: appConfig.app.allowedOrigins?.split(',').map(o => o.trim()),
+    // exclude: [{ path: '', method: RequestMethod }]
+  })
+
+  app.use(compression())
+
+  app.setGlobalPrefix("/api/v1")
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+      transformOptions: { enableImplicitConversion: true }
+    }),
+    new StandardSchemaValidationPipe()
+  )
+
+  app.useGlobalFilters(new HttpExceptionFilter())
+
+  app.useGlobalInterceptors()
+
+  app.enableShutdownHooks()
 
   const port = appConfig.app.port;
   await app.listen(port);
