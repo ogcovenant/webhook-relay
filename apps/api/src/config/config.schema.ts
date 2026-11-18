@@ -4,6 +4,7 @@ export const EnvSchema = z.object({
   // Application Configuration
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().default(4567),
+  ALLOWED_ORIGINS: z.string(),
 
   // Database Configuration
   DATABASE_HOST: z.string(),

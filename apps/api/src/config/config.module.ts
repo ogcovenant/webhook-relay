@@ -3,6 +3,7 @@ import { ConfigModule } from "@nestjs/config"
 import { rootConfig } from './config.factory.js';
 import { EnvSchema } from './config.schema.js';
 import * as z from 'zod'
+import { AppConfigService } from './config.service.js';
 
 @Global()
 @Module({
@@ -26,7 +27,7 @@ import * as z from 'zod'
       }
     })
   ],
-  providers: [],
-  exports: []
+  providers: [AppConfigService],
+  exports: [AppConfigService]
 })
 export class AppConfigModule { }

@@ -8,6 +8,7 @@ export const rootConfig = registerAs('config', () => {
     app: {
       nodeEnv: env.NODE_ENV,
       port: env.PORT,
+      allowedOrigins: env.ALLOWED_ORIGINS,
     },
     database: {
       host: env.DATABASE_HOST,
