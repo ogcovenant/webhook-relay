@@ -25,13 +25,12 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 RUN pnpm --filter web... build
 RUN pnpm --filter web --prod deploy /prod/web
 
-# 6. Copy the built .next folder (pnpm deploy ignores gitignored folders like .next by default)
-COPY --from=build /app/apps/web/.next /prod/web/.next
-
-# 7. Final lightweight production image
+# 6. Final lightweight production image
 FROM base AS runtime
 WORKDIR /prod/web
+
 COPY --from=build /prod/web .
+COPY --from=build /app/apps/web/.next ./.next
 
 EXPOSE 3000
 CMD ["pnpm", "start"]
