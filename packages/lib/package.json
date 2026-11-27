@@ -1,5 +1,5 @@
 {
-  "name": "contracts",
+  "name": "lib",
   "version": "1.0.0",
   "description": "Lib package for relay",
   "main": "./dist/index.js",

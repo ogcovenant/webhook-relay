@@ -14,7 +14,7 @@ export const rootConfig = registerAs('config', () => {
       host: env.DATABASE_HOST,
       port: env.DATABASE_PORT,
       user: env.DATABASE_USER,
-      password: env.DATABASE_USER,
+      password: env.DATABASE_PASSWORD,
       name: env.DATABASE_NAME
     },
     redis: {
