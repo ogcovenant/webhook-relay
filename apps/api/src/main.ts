@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { AppConfigService } from './config/config.service.js';
-import { PinoLogger } from 'nestjs-pino';
+import { Logger as PinoLogger } from 'nestjs-pino';
 import { Logger, StandardSchemaValidationPipe, ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
 import compression from "compression"
@@ -9,7 +9,7 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
   const appConfig = app.get(AppConfigService);
 
