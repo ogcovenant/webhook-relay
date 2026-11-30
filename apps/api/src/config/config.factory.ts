@@ -19,9 +19,7 @@ export const rootConfig = registerAs('config', () => {
       ssl: env.DATABASE_SSL,
     },
     redis: {
-      host: env.REDIS_HOST,
-      port: env.REDIS_PORT,
-      password: env.REDIS_PASSWORD
+      url: env.REDIS_URL
     }
   }
 })

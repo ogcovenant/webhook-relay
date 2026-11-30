@@ -18,7 +18,5 @@ export const EnvSchema = z.object({
     .transform((val) => val === 'true'),
 
   // Redis Configuration
-  REDIS_HOST: z.string(),
-  REDIS_PORT: z.coerce.number(),
-  REDIS_PASSWORD: z.string().optional()
+  REDIS_URL: z.string()
 })
