@@ -5,6 +5,7 @@ import { AppConfigModule } from './config/config.module.js';
 import { LoggerModule } from 'nestjs-pino';
 import { AppConfigService } from './config/config.service.js';
 import { randomUUID } from 'crypto';
+import { DatabaseModule } from './database/database.module.js';
 
 @Module({
   imports: [
@@ -39,7 +40,10 @@ import { randomUUID } from 'crypto';
           }
         }
       }
-    })],
+
+    }),
+    DatabaseModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

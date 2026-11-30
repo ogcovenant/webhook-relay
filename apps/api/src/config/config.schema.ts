@@ -12,6 +12,10 @@ export const EnvSchema = z.object({
   DATABASE_USER: z.string(),
   DATABASE_PASSWORD: z.string(),
   DATABASE_NAME: z.string(),
+  DATABASE_SSL: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((val) => val === 'true'),
 
   // Redis Configuration
   REDIS_HOST: z.string(),
