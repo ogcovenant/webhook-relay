@@ -11,35 +11,37 @@ export class RedisCacheAdapter implements CacheAdapter {
   ) { }
 
   async set<T>(key: string, value: T, ttlSeconds?: number): Promise<void> {
-    const serialized = JSON.stringify(value)
+    const serialized = JSON.stringify(value);
 
-    await this.redis.set(key, serialized, {
-      ...(ttlSeconds ? { EX: ttlSeconds } : {})
-    })
+    await this.redis.set(
+      key,
+      serialized,
+      ttlSeconds ? { EX: ttlSeconds } : undefined,
+    );
   }
 
   async get<T>(key: string): Promise<T | null> {
     const raw = await this.redis.get(key);
 
-    if (!raw) return null
+    if (raw === null) return null;
 
-    return JSON.parse(raw) as T
+    return JSON.parse(raw) as T;
   }
 
   async getOrSet<T>(key: string, factory: () => Promise<T>, ttlSeconds?: number): Promise<T> {
     const cached = await this.get<T>(key);
-    if (cached !== null) return cached
+    if (cached !== null) return cached;
 
     const fresh = await factory();
-    await this.set<T>(key, fresh, ttlSeconds)
+    await this.set<T>(key, fresh, ttlSeconds);
     return fresh;
   }
 
-  async del<T>(key: string): Promise<void> {
-    await this.redis.del(key)
+  async del(key: string): Promise<void> {
+    await this.redis.del(key);
   }
 
-  async delbyPattern(pattern: string): Promise<void> {
+  async delByPattern(pattern: string): Promise<void> {
     const batchSize = 100;
     let batch: string[] = [];
 
