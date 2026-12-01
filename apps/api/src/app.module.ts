@@ -6,6 +6,8 @@ import { LoggerModule } from 'nestjs-pino';
 import { AppConfigService } from './config/config.service.js';
 import { randomUUID } from 'crypto';
 import { DatabaseModule } from './database/database.module.js';
+import { UserModule } from './user/user.module.js';
+import { UsersModule } from './modules/users/users.module.js';
 
 @Module({
   imports: [
@@ -43,6 +45,8 @@ import { DatabaseModule } from './database/database.module.js';
 
     }),
     DatabaseModule,
+    UserModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
