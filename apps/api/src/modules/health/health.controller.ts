@@ -6,7 +6,9 @@ import {
   TypeOrmHealthIndicator,
 } from '@nestjs/terminus';
 import { RedisHealthIndicator } from './indicators/redis.health.js';
+import { ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('health')
 @Controller('health')
 export class HealthController {
   constructor(
@@ -18,6 +20,7 @@ export class HealthController {
   ) {}
 
   @Get('live')
+  @ApiResponse({ status: 200, description: 'The process is running' })
   live() {
     return {
       message: 'ok',
@@ -25,6 +28,7 @@ export class HealthController {
   }
 
   @Get('ready')
+  @ApiResponse({ status: 200, description: 'This returns the status of all connected dependencies' })
   @HealthCheck()
   readiness() {
     return this.healthCheckService.check([

@@ -7,11 +7,11 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "The process is running"
           }
         },
         "tags": [
-          "Health"
+          "health"
         ]
       }
     },
@@ -21,7 +21,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "The Health Check is successful",
+            "description": "The Health Check is successful\n\nThis returns the status of all connected dependencies",
             "content": {
               "application/json": {
                 "schema": {
@@ -101,7 +101,7 @@
           }
         },
         "tags": [
-          "Health"
+          "health"
         ]
       }
     }
