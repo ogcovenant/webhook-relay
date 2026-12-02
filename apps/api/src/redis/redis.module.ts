@@ -39,7 +39,7 @@ export class RedisModule implements OnModuleDestroy {
   constructor(
     @Inject(REDIS_CLIENT)
     private readonly redis: RedisClientType,
-  ) {}
+  ) { }
 
   async onModuleDestroy(): Promise<void> {
     if (this.redis.isOpen) {

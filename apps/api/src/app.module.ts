@@ -1,13 +1,10 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 import { AppConfigModule } from './config/config.module.js';
 import { LoggerModule } from 'nestjs-pino';
 import { AppConfigService } from './config/config.service.js';
 import { randomUUID } from 'crypto';
 import { DatabaseModule } from './database/database.module.js';
-import { UserModule } from './user/user.module.js';
-import { UsersModule } from './modules/users/users.module.js';
+import { HealthModule } from './modules/health/health.module.js';
 
 @Module({
   imports: [
@@ -45,10 +42,7 @@ import { UsersModule } from './modules/users/users.module.js';
 
     }),
     DatabaseModule,
-    UserModule,
-    UsersModule,
+    HealthModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}
