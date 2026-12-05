@@ -8,7 +8,9 @@ const jwtDurationSchema = z
 
 export const EnvSchema = z.object({
   // Application Configuration
-  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  NODE_ENV: z
+    .enum(['development', 'production', 'test'])
+    .default('development'),
   PORT: z.coerce.number().default(4567),
   ALLOWED_ORIGINS: z.string(),
 
@@ -31,4 +33,7 @@ export const EnvSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: jwtDurationSchema.default('15m'),
   JWT_REFRESH_SECRET: z.string().min(32),
   JWT_REFRESH_EXPIRES_IN: jwtDurationSchema.default('7d'),
+
+  // Resend Configuration
+  RESEND_API_KEY: z.string(),
 });

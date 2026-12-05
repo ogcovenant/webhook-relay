@@ -1,8 +1,8 @@
-import { registerAs } from "@nestjs/config";
-import { EnvSchema } from "./config.schema.js";
+import { registerAs } from '@nestjs/config';
+import { EnvSchema } from './config.schema.js';
 
 export const rootConfig = registerAs('config', () => {
-  const env = EnvSchema.parse(process.env)
+  const env = EnvSchema.parse(process.env);
 
   return {
     app: {
@@ -19,7 +19,7 @@ export const rootConfig = registerAs('config', () => {
       ssl: env.DATABASE_SSL,
     },
     redis: {
-      url: env.REDIS_URL
+      url: env.REDIS_URL,
     },
     jwt: {
       accessSecret: env.JWT_ACCESS_SECRET,
@@ -27,5 +27,8 @@ export const rootConfig = registerAs('config', () => {
       refreshSecret: env.JWT_REFRESH_SECRET,
       refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN,
     },
-  }
-})
+    resend: {
+      apiKey: env.RESEND_API_KEY,
+    },
+  };
+});
