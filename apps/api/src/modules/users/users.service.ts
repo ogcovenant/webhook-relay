@@ -7,15 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { User } from './entities/user.entity.js';
-
-export interface CreateUserInput {
-  firstname: string;
-  lastname?: string | null;
-  email: string;
-  passwordHash: string;
-}
-
-export type SafeUser =  Omit<User, 'passwordHash'>;
+import { CreateUserInput, SafeUser } from './users.interface.js';
 
 @Injectable()
 export class UsersService {

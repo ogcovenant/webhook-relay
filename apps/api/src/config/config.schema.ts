@@ -1,4 +1,10 @@
-import * as z from 'zod'
+import type { JwtSignOptions } from '@nestjs/jwt';
+import * as z from 'zod';
+
+const jwtDurationSchema = z
+  .string()
+  .regex(/^\d+(s|m|h|d)$/, 'Must be a duration like 15m, 1h, or 7d')
+  .transform((val) => val as NonNullable<JwtSignOptions['expiresIn']>);
 
 export const EnvSchema = z.object({
   // Application Configuration
@@ -18,5 +24,11 @@ export const EnvSchema = z.object({
     .transform((val) => val === 'true'),
 
   // Redis Configuration
-  REDIS_URL: z.string()
-})
+  REDIS_URL: z.string(),
+
+  // JWT Configuration
+  JWT_ACCESS_SECRET: z.string().min(32),
+  JWT_ACCESS_EXPIRES_IN: jwtDurationSchema.default('15m'),
+  JWT_REFRESH_SECRET: z.string().min(32),
+  JWT_REFRESH_EXPIRES_IN: jwtDurationSchema.default('7d'),
+});
