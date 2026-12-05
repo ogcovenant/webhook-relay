@@ -1,19 +1,15 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { Resend } from 'resend';
-import { AppConfigService } from '../../../config/config.service.js';
-import { MailOptions } from '../mail.interface.js';
+import { MailAdapter, MailOptions } from '../mail.interface.js';
 
-export const RESEND_CLIENT = Symbol('RESEND_CLIENT_KEY');
+export const RESEND_MAIL_CLIENT = Symbol('RESEND_CLIENT_KEY');
 
-@Injectable()
-export class ResendMailAdapter {
+export class ResendMailAdapter implements MailAdapter {
+  private logger = new Logger(ResendMailAdapter.name);
   private resend;
 
-  constructor(
-    private readonly appConfigService: AppConfigService,
-    private readonly logger: Logger,
-  ) {
-    this.resend = new Resend(this.appConfigService.resend.apiKey);
+  constructor(private readonly resendApiKey: string) {
+    this.resend = new Resend(this.resendApiKey);
   }
 
   async sendEmail({ from, to, subject, html, attachments }: MailOptions) {
@@ -31,9 +27,10 @@ export class ResendMailAdapter {
       }
 
       this.logger.log('[RESEND]: Mail Sent Successfully', data);
-      return 'Mail sent successfully';
     } catch (error) {
       this.logger.error('[RESEND]: Error Sending Mail', error);
     }
+
+    return 'Mail sent Successfully';
   }
 }

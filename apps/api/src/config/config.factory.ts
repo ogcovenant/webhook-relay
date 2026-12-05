@@ -27,8 +27,9 @@ export const rootConfig = registerAs('config', () => {
       refreshSecret: env.JWT_REFRESH_SECRET,
       refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN,
     },
-    resend: {
-      apiKey: env.RESEND_API_KEY,
+    mail: {
+      provider: env.MAIL_PROVIDER,
+      resendApiKey: env.RESEND_API_KEY,
     },
   };
 });

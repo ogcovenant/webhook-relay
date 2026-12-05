@@ -25,7 +25,7 @@ export class AppConfigService {
     return this.config.jwt;
   }
 
-  get resend() {
-    return this.config.resend;
+  get mail() {
+    return this.config.mail;
   }
 }

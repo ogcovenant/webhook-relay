@@ -10,3 +10,13 @@ export interface MailOptions {
     },
   ];
 }
+
+export interface MailAdapter {
+  sendEmail({
+    from,
+    to,
+    subject,
+    html,
+    attachments,
+  }: MailOptions): Promise<string>;
+}

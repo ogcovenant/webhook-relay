@@ -34,6 +34,9 @@ export const EnvSchema = z.object({
   JWT_REFRESH_SECRET: z.string().min(32),
   JWT_REFRESH_EXPIRES_IN: jwtDurationSchema.default('7d'),
 
+  // Mail Configuration
+  MAIL_PROVIDER: z.string(),
+
   // Resend Configuration
   RESEND_API_KEY: z.string(),
 });

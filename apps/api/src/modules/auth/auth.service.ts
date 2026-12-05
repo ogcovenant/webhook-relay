@@ -3,7 +3,7 @@ import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import {
-  CACHE_ADAPTER,
+  REDIS_CACHE_ADAPTER,
   type CacheAdapter,
 } from '../../shared/cache/interfaces/cache-adapter.interface.js';
 import { AppConfigService } from '../../config/config.service.js';
@@ -30,8 +30,8 @@ export class AuthService {
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
     private readonly configService: AppConfigService,
-    @Inject(CACHE_ADAPTER)
-    private readonly cache: CacheAdapter,
+    @Inject(REDIS_CACHE_ADAPTER)
+    private readonly redisCache: CacheAdapter,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<AuthResult> {
@@ -75,13 +75,13 @@ export class AuthService {
     const payload = await this.verifyRefreshToken(refreshToken);
     const cacheKey = this.buildRefreshKey(payload.sub, payload.jti);
 
-    const isActive = await this.cache.get<boolean>(cacheKey);
+    const isActive = await this.redisCache.get<boolean>(cacheKey);
     if (!isActive) {
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
 
     // Rotate refresh token: revoke the old jti before issuing a fresh pair
-    await this.cache.del(cacheKey);
+    await this.redisCache.del(cacheKey);
 
     const user = await this.usersService.findById(payload.sub);
     return this.issueTokens(user.id, user.email);
@@ -90,14 +90,14 @@ export class AuthService {
   async logout(refreshToken: string): Promise<void> {
     try {
       const payload = await this.verifyRefreshToken(refreshToken);
-      await this.cache.del(this.buildRefreshKey(payload.sub, payload.jti));
+      await this.redisCache.del(this.buildRefreshKey(payload.sub, payload.jti));
     } catch {
       // Logout is idempotent even if the token is already expired or invalid
     }
   }
 
   async logoutAll(userId: string): Promise<void> {
-    await this.cache.delByPattern(`${REFRESH_KEY_PREFIX}:${userId}:*`);
+    await this.redisCache.delByPattern(`${REFRESH_KEY_PREFIX}:${userId}:*`);
   }
 
   private async issueTokens(
@@ -134,7 +134,7 @@ export class AuthService {
     const refreshTtlSeconds = this.parseDurationToSeconds(
       String(jwt.refreshExpiresIn),
     );
-    await this.cache.set(
+    await this.redisCache.set(
       this.buildRefreshKey(userId, jti),
       true,
       refreshTtlSeconds,
