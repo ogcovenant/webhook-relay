@@ -4,7 +4,7 @@ import { AuthController } from './auth.controller.js';
 import { UsersModule } from '../users/users.module.js';
 import { JwtModule } from '@nestjs/jwt';
 import { AppConfigService } from '../../config/config.service.js';
-import { CacheModule } from '../../cache/cache.module.js';
+import { CacheModule } from '../../shared/cache/cache.module.js';
 
 @Module({
   imports: [

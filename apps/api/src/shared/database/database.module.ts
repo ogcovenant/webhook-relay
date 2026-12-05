@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppConfigService } from '../config/config.service.js';
+import { AppConfigService } from '../../config/config.service.js';
 import { createDataSourceOptions } from './database.options.js';
 
 @Module({

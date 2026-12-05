@@ -24,7 +24,7 @@ export function createDataSourceOptions(
     password: db.password,
     database: db.name,
     ssl: db.ssl ? { rejectUnauthorized: false } : false,
-    entities: [join(import.meta.dirname, '..', '**', '*.entity.js')],
+    entities: [join(import.meta.dirname, '..', '..', '**', '*.entity.js')],
     migrations: [join(import.meta.dirname, 'migrations', '*.js')],
     migrationsTableName: 'typeorm_migrations',
     synchronize: false,

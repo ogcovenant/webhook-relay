@@ -1,5 +1,5 @@
 import { Column, Entity, Index } from 'typeorm';
-import { BaseEntity } from '../../../database/entities/base.entity.js';
+import { BaseEntity } from '../../../shared/database/entities/base.entity.js';
 
 @Entity('users')
 export class User extends BaseEntity {

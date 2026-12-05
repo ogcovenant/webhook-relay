@@ -3,7 +3,7 @@ import { AppConfigModule } from './config/config.module.js';
 import { LoggerModule } from 'nestjs-pino';
 import { AppConfigService } from './config/config.service.js';
 import { randomUUID } from 'crypto';
-import { DatabaseModule } from './database/database.module.js';
+import { DatabaseModule } from './shared/database/database.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
@@ -14,12 +14,12 @@ import { AuthModule } from './modules/auth/auth.module.js';
     LoggerModule.forRootAsync({
       inject: [AppConfigService],
       useFactory: (config: AppConfigService) => {
-        const isDev = config.app.nodeEnv === 'development'
+        const isDev = config.app.nodeEnv === 'development';
 
         return {
           pinoHttp: {
             genReqId: (req, res) => {
-              const headerId = req.headers['x-request-id']
+              const headerId = req.headers['x-request-id'];
               const requestId = Array.isArray(headerId)
                 ? headerId[0]
                 : headerId || randomUUID();
@@ -30,18 +30,17 @@ import { AuthModule } from './modules/auth/auth.module.js';
             level: isDev ? 'debug' : 'info',
             transport: isDev
               ? {
-                target: 'pino-pretty',
-                options: {
-                  colorize: true,
-                  singleLine: true,
-                },
-              }
+                  target: 'pino-pretty',
+                  options: {
+                    colorize: true,
+                    singleLine: true,
+                  },
+                }
               : undefined,
             redact: ['req.headers.authorization', 'req.headers.cookie'],
-          }
-        }
-      }
-
+          },
+        };
+      },
     }),
     DatabaseModule,
     HealthModule,

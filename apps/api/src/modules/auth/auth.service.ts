@@ -5,7 +5,7 @@ import * as argon2 from 'argon2';
 import {
   CACHE_ADAPTER,
   type CacheAdapter,
-} from '../../cache/interfaces/cache-adapter.interface.js';
+} from '../../shared/cache/interfaces/cache-adapter.interface.js';
 import { AppConfigService } from '../../config/config.service.js';
 import { type SafeUser } from '../users/users.interface.js';
 import { UsersService } from '../users/users.service.js';

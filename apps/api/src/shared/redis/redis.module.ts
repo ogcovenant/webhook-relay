@@ -1,8 +1,8 @@
 import { Inject, Logger, Module, OnModuleDestroy } from '@nestjs/common';
 import { REDIS_CLIENT } from './constants/redis.constants.js';
 import { createClient, type RedisClientType } from 'redis';
-import { AppConfigModule } from '../config/config.module.js';
-import { AppConfigService } from '../config/config.service.js';
+import { AppConfigModule } from '../../config/config.module.js';
+import { AppConfigService } from '../../config/config.service.js';
 
 @Module({
   imports: [AppConfigModule],
@@ -39,7 +39,7 @@ export class RedisModule implements OnModuleDestroy {
   constructor(
     @Inject(REDIS_CLIENT)
     private readonly redis: RedisClientType,
-  ) { }
+  ) {}
 
   async onModuleDestroy(): Promise<void> {
     if (this.redis.isOpen) {

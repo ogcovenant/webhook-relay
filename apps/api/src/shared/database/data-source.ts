@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { DataSource } from 'typeorm';
-import { EnvSchema } from '../config/config.schema.js';
+import { EnvSchema } from '../../config/config.schema.js';
 import { createDataSourceOptions } from './database.options.js';
 
 function buildCliDataSource(): DataSource {
